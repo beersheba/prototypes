@@ -21,8 +21,7 @@
   .phone{width:320px;height:650px;background:var(--card);border:1px solid #d9d8d2;border-radius:38px;
     padding:10px;box-shadow:0 12px 40px rgba(0,0,0,.10);display:flex;flex-direction:column}
   .screen{flex:1;background:var(--card);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;position:relative}
-  .sb{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--faint);
-    padding:14px 20px 6px;font-weight:600}
+  .sb{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--faint);padding:14px 20px 6px;font-weight:600}
   .body{flex:1;overflow-y:auto;padding:6px 20px 14px;display:flex;flex-direction:column;gap:12px}
   .body::-webkit-scrollbar{width:0}
   h1{font-size:19px;font-weight:600}
@@ -36,31 +35,31 @@
   .ic.lg{width:26px;height:26px}
   .disc{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:14px auto 4px}
   .row{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
-  .pill{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:12px;color:var(--muted);
-    background:var(--soft);border-radius:20px;padding:7px 12px}
   .card{background:var(--soft);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:9px;font-size:13px}
   .tx{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:9px 0;border-top:1px solid var(--line)}
   .tx.col{flex-direction:column;align-items:flex-start;gap:2px}
   .pos{color:var(--accent);font-weight:600}
-  .btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:13px;font-size:14.5px;
-    font-weight:600;width:100%;cursor:pointer;transition:transform .08s}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:13px;font-size:14.5px;font-weight:600;width:100%;cursor:pointer;transition:transform .08s}
   .btn:active{transform:scale(.98)}
   .btn.done{background:var(--accent-soft);color:var(--accent-ink);cursor:default}
   .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:4px}
   .bar{height:7px;border-radius:4px;background:var(--accent)}
   .track{margin-top:5px}
   .tabs{display:flex;border-top:1px solid var(--line);background:var(--card);border-radius:0 0 30px 30px}
-  .tab{flex:1;background:none;border:none;cursor:pointer;padding:10px 2px 12px;display:flex;flex-direction:column;
-    align-items:center;gap:4px;color:var(--faint);font-size:10.5px;font-weight:500}
+  .tab{flex:1;background:none;border:none;cursor:pointer;padding:10px 2px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--faint);font-size:10.5px;font-weight:500}
   .tab.on{color:var(--accent)}
-  .toast{position:absolute;left:16px;right:16px;bottom:78px;background:var(--ink);color:#fff;border-radius:12px;
-    padding:12px 14px;font-size:13px;display:flex;align-items:center;gap:9px;opacity:0;transform:translateY(8px);
-    transition:.25s;pointer-events:none}
+  .toast{position:absolute;left:16px;right:16px;bottom:78px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;display:flex;align-items:center;gap:9px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
   .toast.show{opacity:1;transform:translateY(0)}
+  .sl{display:flex;flex-direction:column;gap:2px}
+  .sl .rowv{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .sl .rowv b{color:var(--ink);font-weight:600}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--line);outline:none;margin:6px 0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border:none;border-radius:50%;background:var(--accent);cursor:pointer}
 </style>
 </head>
 <body>
-  <div class="cap"><b>Roundup — clickable prototype.</b> Start on Connect, then use the <b>bottom tabs</b> to move between Round-ups, Spending, Installments, and Invest.</div>
+  <div class="cap"><b>Roundup — clickable prototype.</b> Start on Connect, then use the <b>bottom tabs</b>. The Invest tab opens with your Potential projection — drag the sliders.</div>
   <div class="phone">
     <div class="screen">
       <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
@@ -85,15 +84,16 @@ const I = {
   trend:'<path d="M4 15l5-5 3 3 7-7"/><path d="M14 6h5v5"/>',
   repeat:'<path d="M4 9a5 5 0 0 1 5-5h9"/><path d="M15 1l3.5 3-3.5 3"/><path d="M20 15a5 5 0 0 1-5 5H6"/><path d="M9 23l-3.5-3 3.5-3"/>',
   check:'<path d="M5 12.5l4.5 4.5L19 6"/>',
-  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2M12 19v2M21 12h-2M5 12H3M18.4 5.6l-1.4 1.4M7 17l-1.4 1.4M18.4 18.4L17 17M7 7L5.6 5.6"/>'
+  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2M12 19v2M21 12h-2M5 12H3M18.4 5.6l-1.4 1.4M7 17l-1.4 1.4M18.4 18.4L17 17M7 7L5.6 5.6"/>',
+  bulb:'<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>'
 };
 const svg=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24">${I[n]}</svg>`;
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 
-const S={screen:'connect',tab:'home',moved:false,list:false};
+const S={screen:'connect',tab:'home',invest:'potential',moved:false,list:false};
 const body=document.getElementById('body'),tabsEl=document.getElementById('tabs'),toastEl=document.getElementById('toast');
 
-function toast(msg){toastEl.innerHTML=svg('check','ic sm')+`<span>${msg}</span>`;toastEl.classList.add('show');
-  setTimeout(()=>toastEl.classList.remove('show'),1900);}
+function toast(msg){toastEl.innerHTML=svg('check','ic sm')+`<span>${msg}</span>`;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),1900);}
 
 const screens={
   connect:()=>`
@@ -115,14 +115,14 @@ const screens={
     <div class="head"><h1>Round-ups</h1><span style="color:var(--faint)">${svg('gear','ic sm')}</span></div>
     <div style="margin-top:6px"><div class="big" style="color:var(--accent)">${S.moved?'$0.00':'$23.80'}</div>
     <div class="lbl">${S.moved?'moved to savings — building again':'saved from round-ups in July'}</div></div>
-    <div class="pill">${svg('sliders','ic sm')} Rule: round up to $1</div>
+    <div class="card" style="background:var(--soft)">${svg('sliders','ic sm')} Rule: round up to $1</div>
     <div>
       <div class="tx" style="border:none"><span>Coffee · $4.50</span><span class="pos">+$0.50</span></div>
       <div class="tx"><span>Groceries · $84.20</span><span class="pos">+$0.80</span></div>
       <div class="tx"><span>Uber · $18.10</span><span class="pos">+$0.90</span></div>
     </div>
     <div class="foot">${S.moved
-      ?`<button class="btn done">${'\u2713'} $24 moved to savings</button>`
+      ?`<button class="btn done">\u2713 $24 moved to savings</button>`
       :`<button class="btn" onclick="move()">Move $24 to savings</button>`}</div>`,
 
   spending:()=>`
@@ -143,11 +143,30 @@ const screens={
       <div class="tx col" style="border:none"><span>iPhone · Affirm</span><span class="lbl">4 of 12 left · $110/mo</span></div>
       <div class="tx col"><span>Furniture · Klarna</span><span class="lbl">2 of 6 left · $85/mo</span></div>
     </div>
-    <div class="foot"><div class="pill">${svg('trend','ic sm')} Something Acorns doesn't do</div></div>`,
+    <div class="foot"><div class="card" style="background:var(--soft);color:var(--muted)">${svg('bulb','ic sm')} Something Acorns doesn't do</div></div>`,
 
-  invest:()=>`
-    <div class="head"><h1>Invest</h1></div>
-    <div class="disc" style="background:var(--blue-soft);color:var(--blue)">${svg('line','ic lg')}</div>
+  potential:()=>`
+    <div class="head"><h1>Potential</h1></div>
+    <div style="margin-top:6px"><div class="big" style="color:var(--accent)" id="p-fv">$0</div>
+    <div class="lbl">projected in <span id="p-years-lbl">10</span> years</div></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:2px">
+      <span>You put in <b style="color:var(--ink);font-weight:600" id="p-contrib">$0</b></span>
+      <span>Growth <b style="color:var(--accent);font-weight:600" id="p-growth">$0</b></span>
+    </div>
+    <div class="sl" style="margin-top:8px">
+      <div class="rowv"><span>Extra / month</span><b id="p-extra-out">$25</b></div>
+      <input type="range" id="p-extra" min="0" max="200" step="5" value="25" oninput="recalc()">
+    </div>
+    <div class="sl">
+      <div class="rowv"><span>Years</span><b id="p-years-out">10</b></div>
+      <input type="range" id="p-years" min="1" max="40" step="1" value="10" oninput="recalc()">
+    </div>
+    <div class="lbl" style="font-size:11.5px;margin-top:4px">Estimate only, assuming ~7%/yr. Results not guaranteed. Not investment advice.</div>
+    <div class="foot"><button class="btn" onclick="go2('waitlist')">See investing options</button></div>`,
+
+  waitlist:()=>`
+    <div class="head"><h1>Investing</h1></div>
+    <div class="disc" style="background:var(--accent-soft);color:var(--accent)">${svg('line','ic lg')}</div>
     <h2>Turn your jar into investments?</h2>
     <div class="lbl" style="text-align:center">Round-ups go into a diversified portfolio via a licensed partner.</div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
@@ -155,11 +174,25 @@ const screens={
       <div class="row" style="color:var(--ink)">${svg('check','ic sm')} Start from $24</div>
     </div>
     <div class="foot">${S.list
-      ?`<button class="btn done">${'\u2713'} You're on the list</button>`
+      ?`<button class="btn done">\u2713 You're on the list</button>`
       :`<button class="btn" onclick="joinList()">Join the waitlist</button>`}
       <div class="lbl" style="text-align:center;font-size:12px">Coming soon · gauging interest</div></div>`
 };
 function barRow(name,val,pct){return `<div><div class="row" style="justify-content:space-between;color:var(--ink)"><span>${name}</span><span>${val}</span></div><div class="track"><div class="bar" style="width:${pct}%"></div></div></div>`;}
+
+function recalc(){
+  const extra=+document.getElementById('p-extra').value;
+  const years=+document.getElementById('p-years').value;
+  const pmt=24+extra, r=0.07/12, n=years*12;
+  const fv=r===0?pmt*n:pmt*((Math.pow(1+r,n)-1)/r);
+  const contributed=pmt*n, growth=fv-contributed;
+  document.getElementById('p-extra-out').textContent='$'+extra;
+  document.getElementById('p-years-out').textContent=years;
+  document.getElementById('p-years-lbl').textContent=years;
+  document.getElementById('p-fv').textContent=fmt(fv);
+  document.getElementById('p-contrib').textContent=fmt(contributed);
+  document.getElementById('p-growth').textContent=fmt(growth);
+}
 
 const TABS=[['home','Round-ups','coins'],['spending','Spending','bars'],['plan','Installments','cal'],['invest','Invest','line']];
 function renderTabs(){
@@ -167,9 +200,13 @@ function renderTabs(){
 }
 function render(){
   if(S.screen==='connect'){body.innerHTML=screens.connect();tabsEl.style.display='none';return;}
-  body.innerHTML=screens[S.tab]();tabsEl.style.display='flex';renderTabs();body.scrollTop=0;
+  tabsEl.style.display='flex';
+  if(S.tab==='invest'){ body.innerHTML=(S.invest==='waitlist')?screens.waitlist():screens.potential(); if(S.invest!=='waitlist')recalc(); }
+  else { body.innerHTML=screens[S.tab](); }
+  renderTabs();body.scrollTop=0;
 }
-function go(t){if(t==='home'&&S.screen==='connect')S.screen='app';S.screen=(t==='connect')?'connect':'app';S.tab=t;render();}
+function go(t){S.screen='app';S.tab=t;if(t==='invest')S.invest='potential';render();}
+function go2(step){S.invest=step;render();}
 function move(){S.moved=true;render();toast('$24 moved to your savings');}
 function joinList(){S.list=true;render();toast("You're on the waitlist");}
 render();
