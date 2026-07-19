@@ -90,7 +90,7 @@ const I = {
 const svg=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24">${I[n]}</svg>`;
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 
-const S={screen:'connect',tab:'home',invest:'potential',moved:false,list:false};
+const S={screen:'connect',tab:'home',invest:'potential',spendingView:'main',moved:false,list:false};
 const body=document.getElementById('body'),tabsEl=document.getElementById('tabs'),toastEl=document.getElementById('toast');
 
 function toast(msg){toastEl.innerHTML=svg('check','ic sm')+`<span>${msg}</span>`;toastEl.classList.add('show');setTimeout(()=>toastEl.classList.remove('show'),1900);}
@@ -132,7 +132,23 @@ const screens={
       ${barRow('Groceries','$840',100)}${barRow('Delivery','$310',40)}${barRow('Transport','$180',22)}
     </div>
     <div class="card" style="background:var(--warn-soft);color:var(--warn)">${svg('trend','ic sm')} Delivery: +30% vs June</div>
-    <div class="card">${svg('repeat','ic sm')} 3 subscriptions · $47/mo</div>`,
+    <div class="card" style="cursor:pointer" onclick="go2sub()">${svg('repeat','ic sm')} 3 subscriptions · $47/mo <span style="margin-left:auto;color:var(--faint)">›</span></div>`,
+
+  subs:()=>`
+    <div class="head"><span style="cursor:pointer;color:var(--muted)" onclick="backFromSub()">‹ Spending</span></div>
+    <div style="margin-top:6px"><div class="big" style="color:var(--accent)">$65.80</div>
+    <div class="lbl">/mo · 2 recurring charges · ~$789.60 / year</div></div>
+    <div>
+      <div class="tx col" style="border:none">
+        <span style="display:flex;justify-content:space-between;width:100%"><b>Netflix</b><b>$45.90</b></span>
+        <span class="lbl" style="display:flex;justify-content:space-between;width:100%">Monthly · last seen Apr <span class="card" style="padding:2px 8px;font-size:11px">unused</span></span>
+      </div>
+      <div class="tx col">
+        <span style="display:flex;justify-content:space-between;width:100%"><b>Spotify</b><b>$19.90</b></span>
+        <span class="lbl" style="display:flex;justify-content:space-between;width:100%">Monthly · last seen Mar <span class="card" style="padding:2px 8px;font-size:11px">unused</span></span>
+      </div>
+    </div>
+    <div class="foot"><div class="card" style="background:var(--soft);color:var(--muted)">${svg('repeat','ic sm')} Detected automatically from your transactions</div></div>`,
 
   plan:()=>`
     <div class="head"><h1>Installments</h1></div>
@@ -202,11 +218,14 @@ function render(){
   if(S.screen==='connect'){body.innerHTML=screens.connect();tabsEl.style.display='none';return;}
   tabsEl.style.display='flex';
   if(S.tab==='invest'){ body.innerHTML=(S.invest==='waitlist')?screens.waitlist():screens.potential(); if(S.invest!=='waitlist')recalc(); }
+  else if(S.tab==='spending'){ body.innerHTML=(S.spendingView==='subs')?screens.subs():screens.spending(); }
   else { body.innerHTML=screens[S.tab](); }
   renderTabs();body.scrollTop=0;
 }
-function go(t){S.screen='app';S.tab=t;if(t==='invest')S.invest='potential';render();}
+function go(t){S.screen='app';S.tab=t;if(t==='invest')S.invest='potential';if(t==='spending')S.spendingView='main';render();}
 function go2(step){S.invest=step;render();}
+function go2sub(){S.spendingView='subs';render();}
+function backFromSub(){S.spendingView='main';render();}
 function move(){S.moved=true;render();toast('$24 moved to your savings');}
 function joinList(){S.list=true;render();toast("You're on the waitlist");}
 render();
